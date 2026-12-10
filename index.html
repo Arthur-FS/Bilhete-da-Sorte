@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bilhete da Sorte - R$ 0,99</title>
+    <title>Bilhete da Sorte — Demonstração</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -22,15 +22,6 @@
         }
         h1 { color: #d32f2f; font-size: 28px; }
         p { color: #555; }
-        .preco { font-size: 24px; color: #2e7d32; font-weight: bold; margin: 15px 0; }
-        input {
-            width: 90%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-        }
         button {
             background-color: #d32f2f;
             color: white;
@@ -44,80 +35,30 @@
             margin-top: 10px;
         }
         button:hover { background-color: #b71c1c; }
+        .resultado { font-size: 22px; color: #2e7d32; font-weight: bold; margin: 20px 0 0; min-height: 30px; }
         .aviso { font-size: 12px; color: #777; margin-top: 15px; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>🍀 Bilhete da Sorte estilo China</h1>
-        <p>Tente a sorte e mude o seu dia!</p>
-        
-        <div class="preco">Apenas R$ 0,99</div>
+        <h1>🍀 Bilhete da Sorte</h1>
+        <p>Gere um número da sorte e divirta-se!</p>
 
-        <input type="text" id="cpfUsuario" placeholder="Digite seu CPF (apenas números)" maxlength="11">
-        <button onclick="tentarComprar()">Quero Meu Bilhete</button>
+        <button onclick="gerarBilhete()">Gerar meu número</button>
 
-        <p class="aviso">⚠️ Regra: Apenas 1 bilhete por dia por usuário (CPF).</p>
+        <p class="resultado" id="resultado"></p>
+
+        <p class="aviso">⚠️ Demonstração — sem pagamento, sem cadastro e sem coleta de dados. O número é gerado apenas no seu navegador e não é salvo em lugar nenhum.</p>
     </div>
 
-    <!-- Carrega as bibliotecas do Google primeiro -->
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
-
-    <!-- Agora que o Google carregou, roda o nosso script -->
     <script>
-        // Suas chaves reais do projeto
-        const firebaseConfig = {
-            apiKey: "AIzaSyBtDLyVh6EL2vqg-cJpnaXHRhq1yr_bLXM",
-            authDomain: "://firebaseapp.com",
-            databaseURL: "https://firebaseio.com",
-            projectId: "bilhete-da-sorte-27ab3",
-            storageBucket: "bilhete-da-sorte-27ab3.firebasestorage.app",
-            messagingSenderId: "456737172310",
-            appId: "1:456737172310:web:fdc2e5d1ff8ae7bc0d04f7"
-        };
-
-        // Inicializa o Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-
-        async function tentarComprar() {
-            const cpf = document.getElementById('cpfUsuario').value;
-            
-            if (cpf.length !== 11) {
-                alert("Por favor, digite um CPF válido com 11 números.");
-                return;
-            }
-
-            // Pega a data de hoje (ANO-MES-DIA)
-            const hoje = new Date().toISOString().split('T')[0];
-            
-            try {
-                // Monta o caminho exato dentro do banco
-                const referenciaCpf = db.ref('vendas/' + hoje + '/' + cpf);
-                
-                // Checa se o CPF já comprou hoje
-                const snapshot = await referenciaCpf.once('value');
-
-                if (snapshot.exists()) {
-                    alert("❌ Erro: Este CPF já garantiu o bilhete de hoje! Tente novamente amanhã.");
-                } else {
-                    // Se não comprou, gera um número aleatório
-                    const numeroBilhete = Math.floor(10000 + Math.random() * 90000);
-
-                    // Salva na nuvem do Google
-                    await referenciaCpf.set({
-                        bilhete: numeroBilhete,
-                        pago: true
-                    });
-
-                    alert("🎉 Sucesso! Seu bilhete da sorte de hoje é o número: " + numeroBilhete);
-                }
-            } catch (error) {
-                console.error("Erro ao acessar o banco de dados:", error);
-                alert("Ocorreu um erro ao conectar ao banco de dados.");
-            }
+        // Demonstração local: nenhum dado sai do navegador.
+        // Não há backend, banco de dados, pagamento nem coleta de dados pessoais.
+        function gerarBilhete() {
+            const numeroBilhete = Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('resultado').textContent =
+                '🎉 Seu número da sorte é: ' + numeroBilhete;
         }
     </script>
 </body>
